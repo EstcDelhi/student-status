@@ -6,7 +6,7 @@
 <title>Student Current Status Survey</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#1f2937}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#034168;color:#1f2937}
 .container{max-width:720px;margin:35px auto;padding:18px}
 .card{background:#fff;border-radius:16px;padding:30px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
 h1{margin:0 0 8px;font-size:28px}
@@ -17,7 +17,7 @@ input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d1d5db;bord
 input:focus,select:focus,textarea:focus{border-color:#4f46e5}
 textarea{min-height:95px;resize:vertical}
 .hidden{display:none}
-button{width:100%;margin-top:25px;padding:13px;border:0;border-radius:9px;background:#4f46e5;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+button{width:100%;margin-top:25px;padding:13px;border:0;border-radius:9px;background:#034168;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.65;cursor:not-allowed}
 .message{display:none;margin-top:16px;padding:13px;border-radius:9px}
 .success{background:#ecfdf5;color:#047857}
@@ -31,7 +31,7 @@ button:disabled{opacity:.65;cursor:not-allowed}
 <p class="subtitle">Please provide your current education or career status.</p>
 
 <form id="studentForm"
-action="https://script.google.com/macros/s/AKfycbzZGb5Tkml0jK6rgkk-N5whw08tROAtENmpJu5ln4Ynqv7RU9D3OqKflqr-T1adWoZrqw/exec"
+action="https://script.google.com/macros/s/AKfycbz1w5XCotxCHHvs--xElt8TItzjsY_W4YjZH00tdmoqlhxKuIVAKrtBawAsWr5rW1J-LA/exec"
 method="POST">
 
 <label>Student Name <span class="req">*</span></label>
@@ -51,7 +51,7 @@ method="POST">
 <option value="Higher Studies">Pursuing higher studies</option>
 <option value="Competitive Exams">Preparing for competitive/government exams</option>
 <option value="Job Search">Looking for a job</option>
-<option value="Business/Freelancing">Business / Freelancing</option>
+<option value="Business">Business</option>
 <option value="Other">Other</option>
 </select>
 
@@ -70,6 +70,16 @@ method="POST">
 <label>Institute / College Name</label>
 <input type="text" name="institute" placeholder="Enter institute name">
 </div>
+<div id="BusinessFields" class="hidden">
+<label>Business Name</label>
+<input type="text" name="bs" placeholder="Enter Business">
+
+<label>Business Type</label>
+<input type="text" name="bstype" placeholder="Enter Type: IT/Software/Retail/E-Com">
+
+<label>Business Location</label>
+<input type="text" name="bslocation" placeholder="Enter Location">
+</div>
 
 <label>City</label>
 <input type="text" name="city" placeholder="Enter your current city">
@@ -80,6 +90,7 @@ method="POST">
 <div id="success" class="message success">Thank you! Your response has been submitted successfully.</div>
 <div id="error" class="message error">Something went wrong. Please try again.</div>
 </form>
+
 </div>
 </div>
 
@@ -88,6 +99,7 @@ const form = document.getElementById("studentForm");
 const status = document.getElementById("status");
 const workFields = document.getElementById("workFields");
 const studyFields = document.getElementById("studyFields");
+const BusinessFields = document.getElementById("BusinessFields");
 const organization = document.getElementById("organization");
 const submitBtn = document.getElementById("submitBtn");
 const success = document.getElementById("success");
@@ -96,8 +108,10 @@ const error = document.getElementById("error");
 status.addEventListener("change", function(){
   const working = this.value === "Working" || this.value === "Internship";
   const studying = this.value === "Higher Studies";
+  const Business = this.value === "Business";
   workFields.classList.toggle("hidden", !working);
   studyFields.classList.toggle("hidden", !studying);
+  BusinessFields.classList.toggle("hidden", !Business);
   organization.required = working;
 });
 
@@ -124,6 +138,7 @@ form.addEventListener("submit", async function(e){
     form.reset();
     workFields.classList.add("hidden");
     studyFields.classList.add("hidden");
+    BusinessFields.classList.add("hidden");
     organization.required = false;
   } catch (err) {
     /*
@@ -135,7 +150,7 @@ form.addEventListener("submit", async function(e){
     return;
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = "Submit";
+    submitBtn.textContent = "Submit Survey";
   }
 });
 </script>
